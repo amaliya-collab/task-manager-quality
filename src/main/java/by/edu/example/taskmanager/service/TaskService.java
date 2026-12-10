@@ -32,8 +32,11 @@ public class TaskService {
 
     /** Создаёт задачу и нормализует текстовые поля. */
     public Task create(String title, String description, TaskPriority priority) {
-        // ИСПРАВЛЕНО: добавлена проверка на null и использование isBlank()
+
         if (title == null || title.isBlank()) {
+            // НАМЕРЕННЫЙ ДЕФЕКТ ДЛЯ КРАСНОГО ЗАПУСКА В GITHUB ACTIONS
+            System.out.println("Этот вывод сломает PMD и Checkstyle!");
+
             throw new InvalidTaskDataException("Название задачи не должно быть пустым");
         }
 
